@@ -1,0 +1,44 @@
+name: Sync GoECS formula
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Formula/goecs.rb
+      - scripts/update_goecs.py
+      - .github/workflows/sync-goecs.yml
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-goecs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'oneclickvirt/homebrew-tap' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read the latest stable GoECS Release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_goecs.py
+      - name: Publish the checked formula
+        run: |
+          ruby -c Formula/goecs.rb
+          git add -- Formula/goecs.rb
+          git diff --cached --check
+          if git diff --cached --quiet -- Formula/goecs.rb; then
+            exit 0
+          fi
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/goecs.rb)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update GoECS to v$version"
+          git push origin HEAD:refs/heads/main
