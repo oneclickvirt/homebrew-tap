@@ -2,30 +2,30 @@
 class Goecs < Formula
   desc "VPS benchmarking and network diagnostics toolkit"
   homepage "https://github.com/oneclickvirt/ecs"
-  version "0.2.41"
+  version "0.2.42"
   license "GPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/oneclickvirt/ecs/releases/download/v0.2.41/goecs_darwin_arm64.zip"
-      sha256 "df22571e45008bb42ecb3e253eaecaefa1ca59a01d4f447e5998eea3a23eeafd"
+      url "https://github.com/oneclickvirt/ecs/releases/download/v0.2.42/goecs_darwin_arm64.zip"
+      sha256 "3710b8729418bd8db26f1af12dfbf37b96d1fab6fa80f614b82d64d2d6b45ff8"
     end
 
     on_intel do
-      url "https://github.com/oneclickvirt/ecs/releases/download/v0.2.41/goecs_darwin_amd64.zip"
-      sha256 "9be22500f52eeffdf74f153daaa8ff0c26a4a6c381fa9f04f356e9c56523fc33"
+      url "https://github.com/oneclickvirt/ecs/releases/download/v0.2.42/goecs_darwin_amd64.zip"
+      sha256 "b4990e5047d9b87f85536faacfdabc0b4fe2d02f98dcf4083ceec75128774501"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/oneclickvirt/ecs/releases/download/v0.2.41/goecs_linux_arm64.zip"
-      sha256 "9790035519cc95fe90e2cc52e1d4bceb76fa33cb722952dedb8c7a94482d196e"
+      url "https://github.com/oneclickvirt/ecs/releases/download/v0.2.42/goecs_linux_arm64.zip"
+      sha256 "557494cfa95ededfa6fd1a51339d84b107f41bdbf70e6b599c9c0177189dccb7"
     end
 
     on_intel do
-      url "https://github.com/oneclickvirt/ecs/releases/download/v0.2.41/goecs_linux_amd64.zip"
-      sha256 "09b2258cf084e72ffe9e59517563fc24afb90ee513d38bac2ee01eafab36b9c6"
+      url "https://github.com/oneclickvirt/ecs/releases/download/v0.2.42/goecs_linux_amd64.zip"
+      sha256 "b45f7ccf727794ce4ba1c50a3b84fab7582c099a619e6786206cf0b25510011c"
     end
   end
 
